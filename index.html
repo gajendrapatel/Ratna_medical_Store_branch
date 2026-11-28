@@ -721,7 +721,9 @@
       { key: 'name', label: 'Product Name', pattern: /name/i },
       { key: 'pack', label: 'Pack', pattern: /^\s*pack\s*$/i },
       { key: 'quantity', label: 'Quantity', pattern: /quanti/i },
-      { key: 'mrp', label: 'MRP', pattern: /mrp|price/i },
+      { key: 'mrp', label: 'MRP (Price to Consumer)', pattern: /mrp|price/i },
+	  { key: 'manufacturer', label: 'Manufacturer', pattern: /manufacturer|company|mfg/i },
+      { key: 'ptr', label: 'PTR-Price to Retailer (Hospital)', pattern: /ptr|price.?to.?retailer/i },
       { key: 'salt', label: 'Salt Composition', pattern: /salt|composition/i },
       { key: 'uses', label: 'Drug Uses', pattern: /use|usage|indication/i },
       { key: 'dosage', label: 'Dosages', pattern: /dosage/i },
@@ -783,7 +785,7 @@
         }
         var top = document.createElement('div');
         top.className = 'detail-top';
-        ['name', 'pack', 'mrp', 'status'].forEach(function (key) {
+        ['name', 'pack', 'manufacturer', 'ptr', 'mrp', 'status'].forEach(function (key) {
           top.appendChild(factItem(pickColumn(key)));
         });
         facts.appendChild(top);
